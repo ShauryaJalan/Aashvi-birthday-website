@@ -130,24 +130,163 @@ h1,h2{font-family:var(--serif);font-weight:700;color:var(--jam);line-height:1.1}
 .stage.active .petal{animation-play-state:running}
 @keyframes fall{0%{transform:translate3d(0,-8vh,0) rotate(0)}50%{transform:translate3d(var(--x),55vh,0) rotate(200deg)}100%{transform:translate3d(calc(var(--x)*-.5),115vh,0) rotate(420deg)}}
 
-/* mobile */
-@media (max-width:820px){
-  .mem{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;gap:1.6rem;padding:5vh 7vw 17vh;overflow-y:auto;text-align:center}
-  .photo img{max-height:42dvh}
-  .words .rule{justify-content:center}.words p{margin:0 auto;font-size:1.45rem}
-  .words .script{font-size:1.8rem}
-  #next{right:4vw;top:auto;bottom:2.4vh;margin-top:0;width:58px;height:58px}
-  #back{left:4vw;bottom:3.2vh}
-  .mem .bottom{bottom:11vh}
-  .clock{gap:.5rem}.cell{padding:.9rem .2rem;min-width:0;flex:1;box-shadow:4px 4px 0 var(--rose)}
-  .card{box-shadow:6px 6px 0 rgba(223,76,116,.5)}
-  .f3,.f4{display:none}.fp img{width:80px}
-}
 @media (max-height:620px) and (min-width:821px){.card .rule{margin:.4rem 0 .6rem}.msg{font-size:1.02rem;line-height:1.5}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .rise,.love .ch,.fp{opacity:1!important;transform:none!important}
 }
+
+/* ================= password screen ================= */
+#s-countdown h1,#s-password h1{font-size:clamp(1.8rem,3.4vw,3rem);font-weight:500;font-style:italic;max-width:18em;margin-top:.4rem;font-family:var(--garamond)}
+.hint{font-family:var(--garamond);font-style:italic;font-weight:500;font-size:clamp(1.2rem,1.8vw,1.55rem);color:var(--ink);margin-top:1.3rem}
+.pw{display:flex;flex-direction:column;align-items:center;gap:1.1rem;margin-top:1.6rem;width:100%}
+.pw input{width:min(86vw,380px);padding:.95em 1.4em;border-radius:999px;border:1.5px solid var(--rose);background:rgba(255,248,222,.85);color:var(--ink);
+  font-family:var(--sans);font-size:1.05rem;text-align:center;box-shadow:5px 5px 0 var(--rose);transition:box-shadow .3s,border-color .3s;-webkit-appearance:none;appearance:none}
+.pw input::placeholder{color:rgba(74,26,34,.45)}
+.pw input:focus{outline:none;border-color:var(--jam);box-shadow:5px 5px 0 var(--jam)}
+.pw input.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.pwerr{min-height:1.7em;font-family:var(--sans);font-size:.95rem;color:var(--jam);opacity:0;transition:opacity .5s;margin:0}
+.pwerr.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.pw input.shake{animation:none}}
+
+/* I LOVE YOU letters are grouped into words so they can wrap on narrow screens */
+.love .w{display:inline-block;white-space:nowrap}
+.nw{white-space:nowrap}
+@media (min-width:1024px){.love{white-space:nowrap}}
+
+/* =====================================================================
+   MOBILE + TABLET ONLY (below 1024px). Desktop styling above is untouched.
+   ===================================================================== */
+@media (max-width:1023px){
+  .btn{min-height:52px;justify-content:center;text-align:center}
+  .mem>*{min-width:0}
+  .photo{max-width:100%}
+  #s-message{justify-content:flex-start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    padding-top:max(5vh,env(safe-area-inset-top));padding-bottom:max(5vh,env(safe-area-inset-bottom))}
+  #s-message .card{margin:auto;max-height:none}
+  .msg{overflow:visible}
+  #s-final>*:not(.fp):not(.petals){position:relative;z-index:2}
+  #s-countdown h1,#s-password h1{text-wrap:balance}
+}
+
+/* lighter decoration and motion on phones and small tablets */
+@media (max-width:820px),((max-width:1023px) and (max-height:520px)){
+  #bg svg{animation:none;transform:rotate(var(--r))}
+  #bg svg:nth-child(3),#bg svg:nth-child(6),#bg svg:nth-child(7),#bg svg:nth-child(8){display:none}
+  #bg svg:nth-child(1){width:190px!important;height:190px!important;left:-64px!important;top:-64px!important}
+  #bg svg:nth-child(2){width:110px!important;height:110px!important;left:84px!important;top:-34px!important}
+  #bg svg:nth-child(4){width:210px!important;height:210px!important;right:-72px!important;bottom:-72px!important}
+  #bg svg:nth-child(5){width:120px!important;height:120px!important;right:96px!important;bottom:-40px!important}
+  .petal{opacity:.6}
+}
+
+/* portrait phones and tablets: photo first, message underneath */
+@media (orientation:portrait) and (max-width:1023px){
+  .mem{grid-template-columns:1fr;grid-template-rows:auto;align-content:start;align-content:safe center;justify-items:center;text-align:center;
+    gap:clamp(1.1rem,2.6vh,2.2rem);padding:max(4.5vh,calc(env(safe-area-inset-top) + .9rem)) 7vw calc(17vh + env(safe-area-inset-bottom));
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+  .photo img{max-height:min(44dvh,640px)}
+  .words{max-width:36rem}
+  .words .rule{justify-content:center;margin:.7rem 0 .9rem}
+  .words .rule::before{display:block}
+  .words p{margin:0 auto;font-size:clamp(1.3rem,3.7vw,2.1rem);line-height:1.38}
+  .words .script{font-size:1.8rem}
+  .mem .bottom{position:static;width:100%;margin-top:.5rem}
+  #next{right:max(4vw,env(safe-area-inset-right));top:auto;bottom:calc(1.4vh + env(safe-area-inset-bottom));margin-top:0;width:60px;height:60px}
+  #back{left:max(3vw,env(safe-area-inset-left));bottom:calc(2vh + env(safe-area-inset-bottom));min-width:48px;min-height:48px}
+  #dots{bottom:calc(3.8vh + env(safe-area-inset-bottom))}
+  #s-memories::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(78px + env(safe-area-inset-bottom));pointer-events:none;z-index:4;
+    background:linear-gradient(to top,var(--custard) 55%,rgba(252,233,171,0))}
+  /* welcome: heading, big 20, button stacked without overlap */
+  #s-welcome h1{order:1}
+  #s-welcome .big20{order:2;position:static;z-index:auto;font-size:min(46vw,26dvh);margin:.2em 0 .1em;-webkit-text-stroke:2px rgba(223,76,116,.55)}
+  #s-welcome .btn{order:3;margin-top:1.4rem}
+  /* final screen: message is the focus, photos frame it */
+  .love{font-size:clamp(3rem,19vw,9rem);line-height:1.08}
+  #s-final .pre{font-size:clamp(1.8rem,8vw,3rem)}
+  #s-final .post{font-size:clamp(1.8rem,8.4vw,3rem)}
+  #s-final .again{min-height:48px;margin-top:1.4rem}
+  .fp{padding:5px}
+  .fp img{width:min(25vw,13.5dvh,190px)}
+  .f1{left:6%;top:4.5%}.f2{right:6%;top:7%}.f3{left:6%;bottom:7%}.f4{right:6%;bottom:4.5%}
+  .fp.f3 img{width:min(30vw,17dvh,230px)}
+}
+
+/* tablets in portrait: use the extra width */
+@media (orientation:portrait) and (min-width:601px) and (max-width:1023px){
+  .photo img{max-height:min(50dvh,720px)}
+  .words{max-width:42rem}
+  .words p{font-size:clamp(1.7rem,3.6vw,2.3rem)}
+  .words .label{font-size:.9rem}
+  .clock{gap:1.4rem}
+  #s-welcome .big20{font-size:min(40vw,28dvh)}
+  .love{font-size:clamp(3rem,15vw,9.5rem)}
+}
+
+/* phones */
+@media (max-width:600px){
+  .stage{padding:4vh 5vw}
+  /* countdown */
+  #s-countdown h1,#s-password h1{font-size:clamp(1.55rem,6.8vw,2rem);max-width:14em}
+  .clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;width:100%;max-width:400px;margin:1.8rem 0}
+  .cell{min-width:0;padding:.95rem .1rem .8rem;box-shadow:3px 3px 0 var(--rose)}
+  .cell b{font-size:clamp(1.8rem,9.4vw,2.6rem)}
+  .cell span{font-size:.58rem;letter-spacing:.05em;margin-top:.55rem}
+  #s-countdown .label{font-size:.64rem;letter-spacing:.1em;line-height:1.8;text-wrap:balance;max-width:20em}
+  /* password */
+  #s-password{padding-bottom:18dvh}
+  .pw{margin-top:1.3rem}
+  .pw input{width:100%;max-width:340px}
+  /* welcome: heading, then the big 20, then the button, stacked without overlap */
+  #s-welcome h1{order:1;font-size:clamp(2rem,8.4vw,2.7rem);max-width:11em}
+  #s-welcome h1 .script{font-size:1.2em}
+  #s-welcome .big20{order:2;position:static;z-index:auto;font-size:min(44vw,23dvh);margin:.2em 0 .1em;-webkit-text-stroke:2px rgba(223,76,116,.55)}
+  #s-welcome .btn{order:3;margin-top:1.2rem}
+  /* message */
+  .card{padding:1.5rem 1.15rem;box-shadow:6px 6px 0 rgba(223,76,116,.5)}
+  .msg{font-size:1.14rem;line-height:1.6}
+  .btn{padding:1em 2.2em}
+  /* smaller phone flowers */
+  #bg svg:nth-child(1){width:140px!important;height:140px!important;left:-52px!important;top:-52px!important}
+  #bg svg:nth-child(2){width:84px!important;height:84px!important;left:64px!important;top:-26px!important}
+  #bg svg:nth-child(4){width:150px!important;height:150px!important;right:-58px!important;bottom:-58px!important}
+  #bg svg:nth-child(5){width:90px!important;height:90px!important;right:76px!important;bottom:-30px!important}
+}
+
+/* phones held sideways / very short screens */
+@media (orientation:landscape) and (max-height:520px) and (max-width:1023px){
+  .stage{padding:3vh 5vw}
+  #s-countdown h1,#s-password h1{font-size:clamp(1.3rem,6vh,2rem);margin-top:.2rem}
+  .hint{margin-top:.6rem;font-size:1.1rem}
+  .pw{flex-direction:row;flex-wrap:wrap;justify-content:center;margin-top:.8rem;gap:.7rem}
+  .pw input{width:260px;padding:.7em 1.2em}
+  .pw .btn{min-height:44px;padding:.7em 2em}
+  .pwerr{flex-basis:100%;text-align:center;min-height:1.4em}
+  .clock{margin:2.2vh 0}
+  .cell{padding:.6rem .5rem;box-shadow:4px 4px 0 var(--rose)}
+  .cell b{font-size:clamp(1.8rem,13vh,3.2rem)}
+  .cell span{margin-top:.35rem}
+  #s-welcome h1{font-size:clamp(1.8rem,13vh,3.6rem)}
+  .card h2{font-size:1.7rem}.card .rule{margin:.4rem 0 .6rem}
+  .msg{font-size:1.02rem;line-height:1.5}
+  .mem{padding:3vh 11vw 14vh 5vw;gap:3vw;overflow-y:auto;overflow-x:hidden}
+  .photo img{max-height:calc(100dvh - 19vh)}
+  .words p{font-size:clamp(1.1rem,3.6vh,1.6rem);line-height:1.35}
+  .words .rule{margin:.5rem 0 .7rem}
+  .mem .bottom{bottom:2.6vh}
+  .mem .bottom .btn{min-height:42px;padding:.6em 1.8em}
+  #next{width:52px;height:52px;margin-top:-26px;right:max(1.5vw,env(safe-area-inset-right))}
+  #dots{display:none}
+  #back{bottom:1.5vh;min-height:44px}
+  #s-final .pre{font-size:clamp(1.4rem,7vh,2.4rem)}
+  .love{font-size:clamp(2.2rem,19vh,5rem)}
+  #s-final .post{font-size:clamp(1.3rem,7vh,2.2rem)}
+  #s-final .again{margin-top:1rem}
+  .fp img{width:56px}.fp{padding:4px}
+  .f1{left:2%;top:4%}.f2{right:2%;top:4%}.f3{left:2%;bottom:4%}.f4{right:2%;bottom:4%}
+}
+
 </style>
 </head>
 <body>
@@ -196,7 +335,19 @@ h1,h2{font-family:var(--serif);font-weight:700;color:var(--jam);line-height:1.1}
       <div class="cell"><b id="cd-m">00</b><span>MINUTES</span></div>
       <div class="cell"><b id="cd-s">00</b><span>SECONDS</span></div>
     </div>
-    <p class="label rise" style="--d:.45s">OPENS AT MIDNIGHT, 3 DECEMBER 2026, LONDON UK</p>
+    <p class="label rise" style="--d:.45s">OPENS AT MIDNIGHT, 3 DECEMBER 2026, LONDON, UK</p>
+  </section>
+
+  <!-- 1b. PASSWORD -->
+  <section class="stage" id="s-password">
+    <span class="script rise" style="font-size:clamp(2rem,4vw,3.4rem)">Aashvi,</span>
+    <h1 class="rise" style="--d:.15s">something beautiful is waiting for you.</h1>
+    <p class="hint rise" style="--d:.3s">Hint: The beginning of us</p>
+    <form class="pw rise" id="pwform" style="--d:.45s" autocomplete="off" novalidate>
+      <input id="pw" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Password" aria-label="Password" aria-describedby="pwerr">
+      <button class="btn" type="submit">Unlock</button>
+      <p class="pwerr" id="pwerr" role="status" aria-live="polite"></p>
+    </form>
   </section>
 
   <!-- 2. WELCOME -->
@@ -210,9 +361,9 @@ h1,h2{font-family:var(--serif);font-weight:700;color:var(--jam);line-height:1.1}
   <!-- 3. MESSAGE -->
   <section class="stage" id="s-message">
     <div class="card rise">
-      <h2>Happy Birthday Aashvi</h2>
+      <h2>Happy Birthday, Aashvi</h2>
       <div class="rule"><svg><use href="#mini"/></svg></div>
-      <p class="msg" id="mainmsg">Ms. khargosh, i cannot believe that youre 20. our journey started 6 years ago and i have seen alot of  phases of your life. I am so glad i got to be a part of it. Youve turned into this beautiful person who i cant resist. Your smile and your laugh feel like a ray of sunlight after years of darkness. your kindness brings me warmth. your compassion brings me comfort. And the most important, your love brings me home, no matter where i am or what i am going through. I get throught it because of you. You ask me why i love you, and you didnt understand last time. I could go ahead and say a 100 things that i love about you, but i just wanna say 1 thing. I love you because you are Aashvi. Aashvi isnt just your name its a feeling for me. its love, happiness, joy, comfort, warmth and life for me. I love you because of who you are. An extremely ambitious, strong, loving, caring, forgiving and supportive person. you have stood by me through all my lows. I wanna have you through all my highs and for the rest of my life. i love you aashvi, have a very happy birthday.</p>
+      <p class="msg" id="mainmsg">Ms. Khargosh, I cannot believe that you're 20. Our journey started 6 years ago, and I have seen a lot of phases of your life. I am so glad I got to be a part of it. You've turned into this beautiful person who I can't resist. Your smile and your laugh feel like a ray of sunlight after years of darkness. Your kindness brings me warmth. Your compassion brings me comfort. And the most important, your love brings me home, no matter where I am or what I am going through. I get through it because of you. You ask me why I love you, and you didn't understand last time. I could go ahead and say a 100 things that I love about you, but I just wanna say 1 thing. I love you because you are Aashvi. Aashvi isn't just your name. It's a feeling for me. It's love, happiness, joy, comfort, warmth and life for me. I love you because of who you are. An extremely ambitious, strong, loving, caring, forgiving and supportive person. You have stood by me through all my lows. I wanna have you through all my highs and for the rest of my life. I love you, Aashvi. Have a very happy birthday.</p>
       <button class="btn" data-go="memories">Click Here</button>
     </div>
   </section>
@@ -222,22 +373,22 @@ h1,h2{font-family:var(--serif);font-weight:700;color:var(--jam);line-height:1.1}
     <article class="mem">
       <div class="photo"><img data-img="pottery" alt="Aashvi and me shaping clay together at the pottery wheel"></div>
       <div class="words"><span class="label">MEMORY 1 OF 4</span><div class="rule"><svg width="22" height="22"><use href="#mini"/></svg></div>
-        <p>Time with you is a blessing, i pray to god everyday that time never passes and that were always stuck in multiple happy moments with each other</p></div>
+        <p>Time with you is a blessing. I pray to God every day that time never passes and that we're always stuck in multiple happy moments with each other.</p></div>
     </article>
     <article class="mem">
       <div class="photo"><img data-img="selfie" alt="Close-up selfie of us together"></div>
       <div class="words"><span class="label">MEMORY 2 OF 4</span><div class="rule"><svg width="22" height="22"><use href="#mini"/></svg></div>
-        <p>being with you has moulded me into someone i never thought i could become, you insipire me and motivitate me to become better everyday</p></div>
+        <p>Being with you has moulded me into someone I never thought I could become. You inspire me and motivate me to become better every day.</p></div>
     </article>
     <article class="mem">
       <div class="photo"><img data-img="traditional" alt="Aashvi and me in traditional outfits"></div>
       <div class="words"><span class="label">MEMORY 3 OF 4</span><div class="rule"><svg width="22" height="22"><use href="#mini"/></svg></div>
-        <p>Everyday is a festival with you, i wanna celebrate my life because you are in it</p></div>
+        <p>Every day is a festival with you. I wanna celebrate my life because you are in it.</p></div>
     </article>
     <article class="mem">
       <div class="photo"><img data-img="teddy" alt="Aashvi hugging a red teddy bear on her birthday"></div>
       <div class="words"><span class="label">MEMORY 4 OF 4</span><div class="rule"><svg width="22" height="22"><use href="#mini"/></svg></div>
-        <p>Memories arent just memories they are comfort, memories with you take me back to times when i was happiest, i wish i can always be with you.</p></div>
+        <p>Memories aren't just memories. They are comfort. Memories with you take me back to times when I was happiest. I wish I can always be with you.</p></div>
       <div class="bottom"><button class="btn" data-go="final">Click Here</button></div>
     </article>
     <button id="back" class="hide" aria-label="Previous memory">&#8249; BACK</button>
@@ -284,12 +435,15 @@ function show(name){
   document.querySelector('.stage.active')?.classList.remove('active');
   $('#s-' + name).classList.add('active');
   current = name;
+  if (name === 'password' && !matchMedia('(pointer:coarse)').matches) setTimeout(() => $('#pw').focus({preventScroll:true}), 1400);
 }
 
 /* petals */
 document.querySelectorAll('[data-petals]').forEach(box => {
   const cols = ['#DF4C74', '#FC8A2D', '#C42B34', '#FCE9AB'];
-  for (let i = 0; i < +box.dataset.petals; i++){
+  const lite = matchMedia('(max-width:1023px)').matches;
+  const count = lite ? Math.ceil(+box.dataset.petals * .5) : +box.dataset.petals;
+  for (let i = 0; i < count; i++){
     const p = document.createElement('i'); p.className = 'petal';
     p.style.cssText = `left:${Math.random()*100}%;--s:${10+Math.random()*14}px;--c:${cols[i%4]};--t:${11+Math.random()*10}s;--dl:${-Math.random()*20}s;--x:${(Math.random()-.5)*160}px`;
     box.appendChild(p);
@@ -301,7 +455,7 @@ const pad = n => String(n).padStart(2, '0');
 let timer;
 function tick(){
   const left = PREVIEW ? 0 : TARGET - Date.now();
-  if (left <= 0){ clearInterval(timer); if (current === 'countdown') show('welcome'); return; }
+  if (left <= 0){ clearInterval(timer); if (current === 'countdown') show('password'); return; }
   const s = Math.floor(left / 1000);
   $('#cd-d').textContent = pad(Math.floor(s / 86400));
   $('#cd-h').textContent = pad(Math.floor(s % 86400 / 3600));
@@ -329,22 +483,65 @@ document.addEventListener('keydown', e => {
   if (current !== 'memories') return;
   if (e.key === 'ArrowRight') next(); else if (e.key === 'ArrowLeft') prev();
 });
-let sx = 0, sy = 0;
+let sx = 0, sy = 0, st = 0, multi = false;
 const mm = $('#s-memories');
-mm.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, {passive:true});
+mm.addEventListener('touchstart', e => { multi = e.touches.length > 1; sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }, {passive:true});
 mm.addEventListener('touchend', e => {
+  if (multi) return;
   const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-  if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.3) next();   // swipe (either direction) moves forward
+  // only a quick, clearly horizontal swipe navigates, so scrolling text never changes the page
+  if (Date.now() - st < 900 && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) next();
 }, {passive:true});
 
 /* I LOVE YOU letters */
 const love = $('#love');
-[...'I LOVE YOU'].forEach((c, i) => {
-  const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i);
-  s.textContent = c === ' ' ? '\u00A0' : c; s.setAttribute('aria-hidden', 'true'); love.appendChild(s);
+const phrase = 'I LOVE YOU';
+let pos = 0;
+phrase.split(' ').forEach((word, wi, arr) => {
+  const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+  [...word].forEach(c => {
+    const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', pos++); s.textContent = c; w.appendChild(s);
+  });
+  pos++;
+  if (wi === arr.length - 1){
+    const hs = document.createElement('span'); hs.className = 'ch'; hs.style.setProperty('--i', 9);
+    hs.innerHTML = '<span class="heart">❤️</span>'; w.appendChild(hs);
+  }
+  love.appendChild(w);
+  if (wi < arr.length - 1) love.appendChild(document.createTextNode(' '));
 });
-const hs = document.createElement('span'); hs.className = 'ch'; hs.style.setProperty('--i', 9); hs.setAttribute('aria-hidden', 'true');
-hs.innerHTML = '<span class="heart">❤️</span>'; love.appendChild(hs);
+
+/* ---------- password ---------- */
+// Accepts 25 December in any reasonable format: ordinals, case, spaces, separators, optional year
+function pwOk(raw){
+  let s = String(raw).toLowerCase().trim();
+  s = s.replace(/(\d)(st|nd|rd|th)/g, '$1');
+  s = s.replace(/\bof\b/g, ' ');
+  s = s.replace(/[^a-z0-9]+/g, ' ');
+  s = s.replace(/(\d)([a-z])/g, '$1 $2').replace(/([a-z])(\d)/g, '$1 $2');
+  const t = s.split(' ').filter(Boolean);
+  if (t.length === 3){
+    if (/^\d{4}$/.test(t[0])) t.shift();
+    else if (/^(\d{2}|\d{4})$/.test(t[2])) t.pop();
+  }
+  if (t.length !== 2) return false;
+  const day = x => /^\d+$/.test(x) ? parseInt(x, 10) : NaN;
+  const mon = x => /^\d+$/.test(x) ? parseInt(x, 10) : (x === 'dec' || x === 'december' ? 12 : NaN);
+  return (day(t[0]) === 25 && mon(t[1]) === 12) || (mon(t[0]) === 12 && day(t[1]) === 25);
+}
+const pwIn = $('#pw'), pwErr = $('#pwerr');
+$('#pwform').addEventListener('submit', e => {
+  e.preventDefault();
+  if (current !== 'password') return;
+  if (pwOk(pwIn.value)){
+    pwErr.classList.remove('show'); pwIn.blur(); show('welcome');
+  } else {
+    pwErr.textContent = 'That’s not quite it. Try again ❤️';
+    pwErr.classList.remove('show'); void pwErr.offsetWidth; pwErr.classList.add('show');
+    pwIn.classList.remove('shake'); void pwIn.offsetWidth; pwIn.classList.add('shake');
+  }
+});
+pwIn.addEventListener('input', () => pwErr.classList.remove('show'));
 
 /* buttons */
 document.addEventListener('click', e => {
